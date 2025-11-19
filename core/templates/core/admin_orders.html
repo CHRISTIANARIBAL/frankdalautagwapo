@@ -1,0 +1,84 @@
+{% extends "core/admin_base.html" %}
+{% block title %}Admin Orders{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-orange-400 mb-6">📦 Orders</h1>
+
+<!-- Desktop/table view -->
+<div class="hidden md:block">
+  <table class="w-full bg-gray-800 rounded-lg overflow-hidden table-fixed">
+
+    <!-- Force exact widths -->
+    <colgroup>
+      <col style="width:15%" />
+      <col style="width:35%" />
+      <col style="width:25%" />
+      <col style="width:25%" />
+    </colgroup>
+
+    <thead>
+      <tr class="bg-gray-700">
+        <th class="p-3 text-left">Order ID</th>
+        <th class="p-3 text-left">Customer</th>
+        <th class="p-3 text-left">Total Price</th>
+        <th class="p-3 text-left">Date</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for o in orders %}
+      <tr class="border-b border-gray-700">
+
+        <td class="p-3 whitespace-nowrap">#{{ o.id }}</td>
+
+        <td class="p-3">
+          <div class="truncate max-w-full whitespace-nowrap">
+            {{ o.user.username }}
+          </div>
+        </td>
+
+        <td class="p-3 whitespace-nowrap">₱{{ o.total_price }}</td>
+
+        <td class="p-3">
+          <div class="truncate whitespace-nowrap">
+            {{ o.created_at|date:"M d, Y H:i" }}
+          </div>
+        </td>
+
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="4" class="text-center p-4 text-gray-400">No orders found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+</div>
+
+<!-- Mobile version -->
+<div class="md:hidden space-y-4">
+  {% for o in orders %}
+  <div class="bg-gray-800 p-4 rounded-lg shadow-sm space-y-2">
+
+    <p class="font-semibold">Order #{{ o.id }}</p>
+
+    <div class="text-gray-300 text-sm">
+      <strong>Customer:</strong> {{ o.user.username }}
+    </div>
+
+    <div class="text-gray-300 text-sm">
+      <strong>Total:</strong> ₱{{ o.total_price }}
+    </div>
+
+    <div class="text-gray-400 text-xs">
+      {{ o.created_at|date:"M d, Y H:i" }}
+    </div>
+
+  </div>
+  {% empty %}
+  <p class="text-center text-gray-400">No orders found.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

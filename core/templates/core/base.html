@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{% block title %}Guitar Shop{% endblock %}</title>
+
+    <style>
+        .guitar-wood {
+            background-image: url('https://images.unsplash.com/photo-1513863323965-1ea2c73627ac?auto=format&fit=crop&w=1200&q=60');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col bg-gray-900 text-white">
+    
+    <!-- 🎸 NAVBAR -->
+    <nav class="guitar-wood bg-black/70 backdrop-blur-lg shadow-xl">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="{% url 'shop_home' %}" class="flex items-center space-x-2">
+                <span class="text-3xl">🎸</span>
+                <span class="text-2xl font-bold text-orange-300 drop-shadow-lg">GuitarHub</span>
+            </a>
+
+            <!-- Menu -->
+            <div class="hidden md:flex space-x-6 text-lg">
+                <a href="{% url 'shop_home' %}" class="hover:text-orange-400">Home</a>
+                <a href="{% url 'products' %}" class="hover:text-orange-400">Shop</a>
+                <a href="{% url 'shop_cart' %}" class="hover:text-orange-400">🛒 Cart</a>
+            </div>
+
+            <!-- User -->
+            <div>
+                {% if user.is_authenticated %}
+                    <span class="mr-4">Hello, {{ user.username }} 🎶</span>
+                    <a href="{% url 'logout' %}" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="bg-orange-600 px-4 py-2 rounded hover:bg-orange-700">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🎵 PAGE CONTENT -->
+    <main class="flex-1 bg-gray-950/80 backdrop-blur-md py-10 px-6">
+        <div class="max-w-6xl mx-auto">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- 🎤 FOOTER -->
+    <footer class="bg-black/80 py-6 text-center text-gray-400">
+        <p>🎸 GuitarHub • All Rights Reserved • {{ now|date:"Y" }}</p>
+    </footer>
+
+</body>
+</html>

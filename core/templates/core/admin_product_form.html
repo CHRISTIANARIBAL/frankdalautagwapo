@@ -1,0 +1,48 @@
+{% extends "core/admin_base.html" %}
+{% block title %}Manage Product{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-orange-400 mb-6">
+  {% if product %} Edit Product {% else %} Add Product {% endif %}
+</h1>
+
+<form method="POST" enctype="multipart/form-data"
+      class="bg-gray-800 p-6 rounded-lg space-y-4">
+  {% csrf_token %}
+
+  <div>
+    <label class="block mb-1">Name</label>
+    <input type="text" name="name"
+           value="{{ product.name|default:'' }}"
+           class="w-full p-2 rounded bg-gray-700 text-white">
+  </div>
+
+  <div>
+    <label class="block mb-1">Price</label>
+    <input type="number" name="price" step="0.01"
+           value="{{ product.price|default:'' }}"
+           class="w-full p-2 rounded bg-gray-700 text-white">
+  </div>
+
+  <div>
+    <label class="block mb-1">Description</label>
+    <textarea name="description"
+              class="w-full p-2 rounded bg-gray-700 text-white"
+              rows="4">{{ product.description|default:'' }}</textarea>
+  </div>
+
+  <div>
+    <label class="block mb-1">Image</label>
+    <input type="file" name="image" class="w-full">
+    {% if product %}
+      <p class="mt-2">Current:</p>
+      <img src="{{ product.image.url }}" class="h-20">
+    {% endif %}
+  </div>
+
+  <button class="bg-green-600 px-4 py-2 rounded hover:bg-green-700">
+    Save
+  </button>
+</form>
+
+{% endblock %}

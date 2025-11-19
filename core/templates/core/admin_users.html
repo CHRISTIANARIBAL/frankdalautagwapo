@@ -1,0 +1,62 @@
+{% extends "core/admin_base.html" %}
+{% block title %}Admin Users{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-orange-400 mb-6">👥 Users</h1>
+
+<!-- Desktop/table view -->
+<div class="hidden md:block">
+  <table class="w-full bg-gray-800 rounded-lg overflow-hidden table-fixed">
+    <!-- explicitly set column widths -->
+    <colgroup>
+      <col style="width:50%" />
+      <col style="width:50%" />
+    </colgroup>
+
+    <thead>
+      <tr class="bg-gray-700">
+        <th class="p-3 text-left">Username</th>
+        <th class="p-3 text-left">Date Joined</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for u in users %}
+      <tr class="border-b border-gray-700">
+        <!-- whitespace-nowrap + truncate prevents the cell from expanding -->
+        <td class="p-3">
+          <div class="max-w-full overflow-hidden whitespace-nowrap text-ellipsis">
+            <span class="font-medium">{{ u.username }}</span>
+          </div>
+        </td>
+
+        <td class="p-3">
+          <div class="max-w-full overflow-hidden whitespace-nowrap text-ellipsis">
+            {{ u.date_joined|date:"M d, Y H:i" }}
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="2" class="p-4 text-center text-gray-400">No users found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Mobile-friendly stacked cards -->
+<div class="md:hidden space-y-4">
+  {% for u in users %}
+  <div class="bg-gray-800 p-4 rounded-lg shadow-sm">
+    <div class="flex justify-between items-center">
+      <div class="font-medium truncate max-w-[60%]">{{ u.username }}</div>
+      <div class="text-sm text-gray-300">{{ u.date_joined|date:"M d, Y" }}</div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-center text-gray-400">No users found.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

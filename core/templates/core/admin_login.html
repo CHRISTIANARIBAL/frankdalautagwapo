@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Admin Login</title>
+</head>
+
+<body class="bg-black min-h-screen flex items-center justify-center">
+
+<div class="bg-white p-8 w-96 rounded-xl shadow-lg">
+  <h1 class="text-2xl text-red-600 font-bold text-center mb-6">Admin Login</h1>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <input class="w-full p-3 border rounded mb-4"
+           name="username"
+           placeholder="Admin Username">
+
+    <input class="w-full p-3 border rounded mb-4"
+           type="password"
+           name="password"
+           placeholder="Password">
+
+    <button class="w-full bg-red-600 text-white p-3 rounded hover:bg-red-700">
+      Login as Admin
+    </button>
+  </form>
+
+  <p class="text-center mt-4 text-sm">
+    Log in as User?
+    <a class="text-blue-600 hover:underline" href="{% url 'login' %}">
+      Log In
+    </a>
+  </p>
+
+</div>
+
+</body>
+</html>

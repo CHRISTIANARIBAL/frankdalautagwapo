@@ -1,0 +1,30 @@
+{% extends "core/admin_base.html" %}
+{% block title %}Admin Dashboard | GuitarHub{% endblock %}
+
+{% block content %}
+
+<h1 class="text-4xl font-bold text-orange-400 mb-8">🎛️ Dashboard Overview</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+  <!-- Total Products -->
+  <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+    <h2 class="text-xl text-orange-300 font-bold">🎸 Products</h2>
+    <p class="text-4xl font-bold mt-3">{{ total_products }}</p>
+  </div>
+
+  <!-- Total Orders -->
+  <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+    <h2 class="text-xl text-orange-300 font-bold">📦 Orders</h2>
+    <p class="text-4xl font-bold mt-3">{{ total_orders }}</p>
+  </div>
+
+  <!-- Total Users -->
+  <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+    <h2 class="text-xl text-orange-300 font-bold">👥 Users</h2>
+    <p class="text-4xl font-bold mt-3">{{ total_users }}</p>
+  </div>
+
+</div>
+
+{% endblock %}

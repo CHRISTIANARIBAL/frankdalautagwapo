@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-[url('https://images.unsplash.com/photo-1526401485004-2aa7a6c50c2e?auto=format&fit=crop&w=1350&q=80')] bg-cover bg-center">
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- Login Card -->
+  <div class="relative bg-white/95 backdrop-blur p-8 w-96 rounded-xl shadow-2xl border border-gray-200">
+
+    <!-- Guitar Icon -->
+    <div class="flex justify-center mb-4">
+      <svg class="w-14 h-14 text-yellow-700" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12.9 2.3l1.4 1.4-1.8 1.8 5.7 5.7 1.8-1.8 1.4 1.4-4.6 4.6a3.5 3.5 0 11-5 5l-6.1-6.1a3.5 3.5 0 015-5l4.6-4.6zm-7.4 9.6a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+      </svg>
+    </div>
+
+    <h1 class="text-3xl font-bold text-center text-yellow-800 drop-shadow mb-6">
+      Guitar Shop Login
+    </h1>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <input 
+        class="w-full p-3 border border-yellow-700/40 rounded-lg mb-4 focus:ring-2 focus:ring-yellow-700 focus:outline-none"
+        name="username"
+        placeholder="🎸 Username">
+
+      <input 
+        class="w-full p-3 border border-yellow-700/40 rounded-lg mb-4 focus:ring-2 focus:ring-yellow-700 focus:outline-none"
+        type="password"
+        name="password"
+        placeholder="🔒 Password">
+
+      <button 
+        class="w-full bg-yellow-700 text-white p-3 rounded-lg font-semibold hover:bg-yellow-800 transition">
+        Login
+      </button>
+
+      <a href="{% url 'admin_login' %}">
+        <button type="button"
+          class="w-full bg-gray-800 text-white p-3 rounded-lg font-semibold hover:bg-black transition mt-2">
+          Login as Admin
+        </button>
+      </a>
+    </form>
+
+    <p class="text-center mt-4 text-sm text-gray-700">
+      No account? 
+      <a class="text-yellow-800 font-semibold hover:underline" href="{% url 'signup' %}">
+        Sign Up
+      </a>
+    </p>
+
+  </div>
+
+</body>
+</html>

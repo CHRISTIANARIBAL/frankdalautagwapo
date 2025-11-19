@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+{% block title %}GuitarHub | Cart{% endblock %}
+
+{% block content %}
+<h1 class="text-4xl font-bold text-orange-400 mb-6">🛒 Your Cart</h1>
+
+{% if cart_items %}
+<table class="w-full text-left text-gray-300 bg-gray-800 rounded-xl shadow-xl overflow-hidden">
+  <tr class="bg-gray-700 text-orange-300">
+    <th class="p-4">Item</th>
+    <th class="p-4">Qty</th>
+    <th class="p-4">Subtotal</th>
+  </tr>
+
+  {% for item in cart_items %}
+  <tr class="border-b border-gray-700">
+    <td class="p-4">{{ item.product.name }}</td>
+    <td class="p-4">{{ item.quantity }}</td>
+    <td class="p-4">₱{{ item.subtotal }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2 class="text-3xl text-orange-300 mt-6">Total: ₱{{ total_price }}</h2>
+
+<a href="{% url 'shop_checkout' %}"
+   class="mt-6 inline-block bg-orange-600 px-6 py-3 rounded-xl text-white hover:bg-orange-700">
+   Proceed to Checkout 💳
+</a>
+
+{% else %}
+<p class="text-gray-400 text-lg">Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

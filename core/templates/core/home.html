@@ -1,0 +1,36 @@
+{% extends "core/base.html" %}
+{% block title %}GuitarHub | Home{% endblock %}
+
+{% block content %}
+<div class="text-center text-white">
+
+    <h1 class="text-5xl font-extrabold text-orange-400 drop-shadow mb-6">
+        Find Your Perfect Guitar 🎸
+    </h1>
+
+    <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+        Explore our premium collection of electric, acoustic, and bass guitars.
+        Tuned for musicians of all levels.
+    </p>
+
+    <a href="{% url 'products' %}"
+       class="mt-10 inline-block bg-orange-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-orange-700 shadow-lg">
+        Browse Guitars
+    </a>
+
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+            <h2 class="text-2xl text-orange-300 mb-3">🔥 Electric Guitars</h2>
+            <p class="text-gray-300">Sharp tone, perfect for rock & metal.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+            <h2 class="text-2xl text-orange-300 mb-3">🎵 Acoustic Guitars</h2>
+            <p class="text-gray-300">Warm sound, great for beginners.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-xl shadow-xl">
+            <h2 class="text-2xl text-orange-300 mb-3">🎸 Bass Guitars</h2>
+            <p class="text-gray-300">Deep, powerful rhythm support.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
